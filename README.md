@@ -157,18 +157,18 @@ To use IPGeolocation.io with **n8n**, you need a valid **API Key**. Follow these
 - Paste the **API Key** you copied earlier into the required field.
 - Click **Save** to authenticate the connection.
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/setup-connection.png)
+![API key connection setup in n8n](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/setup-connection.png)
 
 ### Test the connection
 
 - n8n will attempt to connect using your API Key.
 - If successful, the module will show a green checkmark and confirmation.
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/successful-connection.png)
+![Successful connection test in n8n](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/successful-connection.png)
 
 - If there’s an error, double-check your API Key and make sure it’s active and valid for the plan you’re using.
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/error-connecting.png)
+![Connection error in n8n](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/error-connecting.png)
 
 ### Use your connection
 
@@ -220,7 +220,7 @@ Retrieves geolocation for up to 50,000 IPs per request.
 - **Input:** Array of IPs
 - **Outputs:** Collection of geolocation objects
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/ip-geolocation-v3.png)
+![IP geolocation lookup in n8n](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/ip-geolocation-v3.png)
 
 ### **Security**
 
@@ -238,7 +238,7 @@ Security assessment for multiple IPs.
 - **Input:** Array of IPs
 - **Outputs:** Collection of [security data](https://ipgeolocation.io/documentation/ip-security-api.html#security-json-object-reference)
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/ip-security-v3.png)
+![IP security lookup in n8n](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/ip-security-v3.png)
 
 ### **Network Intelligence**
 
@@ -249,7 +249,7 @@ Provides a simple way to retrieve accurate information about an Autonomous Syste
 - **Input:** IP or ASN number
 - **Outputs:** asn.as_number, asn.organization and [more ASN fields](https://ipgeolocation.io/documentation/asn-api.html#reference-to-asn-api-response)
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/asn-v3.png)
+![ASN lookup in n8n](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/asn-v3.png)
 
 #### **Lookup Abuse Contact Information**
 
@@ -258,7 +258,7 @@ Includes the contact's name, organization, kind (group or individual), postal ad
 - **Input:** IP Address
 - **Outputs:** abuse.emails, abuse.kind and [more abuse contact fields](https://ipgeolocation.io/documentation/ip-abuse-contact-api.html#reference-to-abuse-contact-api-response)
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/abuse-v3.png)
+![IP abuse contact lookup in n8n](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/abuse-v3.png)
 
 ### **Time Services**
 
@@ -277,7 +277,7 @@ It can be consumed with the following input variations:
 - For any UN/LOCODE
 - **Outputs:** time_zone.name, time_zone.current_time, time_zone.date_time_wti and [more time zone fields](https://ipgeolocation.io/documentation/timezone-api.html#reference-to-time-zone-api-response)
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/timezone-v3.png)
+![Time zone lookup in n8n](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/timezone-v3.png)
 
 #### **Time Conversion**
 
@@ -292,7 +292,7 @@ Converts a time from one of the following options
 
 **Output:** Converted [date/time](https://ipgeolocation.io/documentation/timezone-api.html#reference-to-time-conversion-api-response)
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/time-conversion.png)
+![Time conversion in n8n](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/time-conversion.png)
 
 ### **Astronomy**
 
@@ -302,13 +302,13 @@ Provides timings for sunrise, sunset, moonrise, moonset, sun azimuth, moon azimu
 
 - **Outputs:** astronomy.sunrise, astronomy.sunset, astronomy.moon_phase and [many more.](https://ipgeolocation.io/documentation/astronomy-api.html#reference-to-astronomy-api-response)
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/astronomy.png)
+![Astronomy lookup in n8n](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/astronomy.png)
 
 #### **Astronomy Time Series Lookup**
 
 - **Outputs:** Daily astronomy data for a defined date range.
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/astronomy-timeseries.png)
+![Astronomy date-range lookup in n8n](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/astronomy-timeseries.png)
 
 ### **User-Agent Parsing**
 
@@ -319,14 +319,14 @@ Provides detailed client system information, allowing for the detection of bots,
 - **Input:** User agent string
 - **Outputs:** provides name, device and [operating system information](https://ipgeolocation.io/documentation/user-agent-api.html#reference-to-user-agent-api-response).
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/user-agent.png)
+![User agent parsing in n8n](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/user-agent.png)
 
 #### **Parse Bulk User Agent Strings**
 
 - **Input:** Array of User agent strings
 - **Outputs:** Collection of parsed user agent objects
 
-![](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/bulk-user-agent.png)
+![Bulk user agent parsing in n8n](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/bulk-user-agent.png)
 
 ---
 
