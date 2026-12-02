@@ -112,12 +112,12 @@ npx n8n
 ```
 
 n8n will automatically load all custom nodes located in the
-`.n8n/custom` folder, including the **IPGeolocation.io** node.
+`.n8n/custom` folder, including the **IPGeolocation** node.
 
 
 #### You're Ready to Go!
 
-You can now use the **IPGeolocation.io** node inside n8n to:
+You can now use the **IPGeolocation** node inside n8n to:
 
 -   Retrieve IP Geolocation data
 -   Detect time zone information
@@ -139,7 +139,7 @@ To use IPGeolocation.io with **n8n**, you need a valid **API Key**. Follow these
 ### Obtain your API Key
 
 - After logging in, go to your [**dashboard**](https://app.ipgeolocation.io/dashboard).
-- Copy your **API Key** — you’ll need it to connect n8n with IPGeolocation.io.
+- Copy your **API Key**. You’ll need it to connect n8n with IPGeolocation.io.
 
 ### Open n8n and create a workflow
 
@@ -148,7 +148,7 @@ To use IPGeolocation.io with **n8n**, you need a valid **API Key**. Follow these
 - You will see a canvas where you can add nodes.
 
 ### Add an IPGeolocation node
-- Make sure you have the **IPGeolocation.io** node installed.
+- Make sure you have the **IPGeolocation** node installed.
 - Click the **+** button to add a node.
 - Search for **IPGeolocation** in the nodes search bar.
 
@@ -162,7 +162,7 @@ To use IPGeolocation.io with **n8n**, you need a valid **API Key**. Follow these
 ### Test the connection
 
 - n8n will attempt to connect using your API Key.
-- If successful, the module will show a green checkmark and confirmation.
+- If successful, n8n shows a green check and "Connection tested successfully".
 
 ![Successful connection test in n8n](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/successful-connection.png)
 
@@ -172,8 +172,8 @@ To use IPGeolocation.io with **n8n**, you need a valid **API Key**. Follow these
 
 ### Use your connection
 
-- Once connected, this API Key is available for **all IPGeolocation modules** in your n8n workflows.
-- You can now use it to perform actions like **Get IP Geolocation**, **Parse User Agent**, or **Bulk IP Geolocation**, depending on your API plan.
+- Once connected, this API Key is available for **all IPGeolocation nodes** in your n8n workflows.
+- You can now use it to perform actions like **Get IP Geolocation**, **Get User Agent Info**, or **Get Bulk IP Geolocation**, depending on your API plan.
 
 ---
 
@@ -181,7 +181,7 @@ To use IPGeolocation.io with **n8n**, you need a valid **API Key**. Follow these
 
 The availability of actions depends on the plan you are subscribed to. The following table provides a detailed overview of which actions are included in each plan, helping you quickly identify the plan that suits your needs.
 
-| **Action** | **Free** | **Paid** |
+| **Action Name (as Shown in n8n)** | **Free** | **Paid** |
 | --- | --- | --- |
 | **Get IP Geolocation** | ✔ | ✔ |
 | **Get Bulk IP Geolocation** | ✖ | ✔ |
@@ -200,9 +200,9 @@ For full pricing details and to choose your plan, see the [pricing page](https:/
 
 ---
 
-## Modules
+## Actions
 
-Below is a structured reference of all modules in this integration.
+Below is a structured reference of all actions in this integration.
 
 ### **Geolocation**
 
@@ -224,14 +224,14 @@ Retrieves geolocation for up to 50,000 IPs per request.
 
 ### **Security**
 
-#### **IP Security Lookup**
+#### **Get IP Security**
 
 Security insights such as proxy, VPN, Tor, threat score, cloud and proxy providers.
 
 - **Input:** IP Address
 - **Outputs:** security.is_proxy, security.is_vpn, security.threat_score, security.is_cloud_provider and [more security fields](https://ipgeolocation.io/documentation/ip-security-api.html#security-json-object-reference)
 
-#### **Bulk IP Security Lookup**
+#### **Get Bulk IP Security**
 
 Security assessment for multiple IPs.
 
@@ -242,7 +242,7 @@ Security assessment for multiple IPs.
 
 ### **Network Intelligence**
 
-#### **Lookup ASN**
+#### **Get ASN Info**
 
 Provides a simple way to retrieve accurate information about an Autonomous System Number (ASN) and its associated IPv4 and IPv6 address ranges.
 
@@ -251,7 +251,7 @@ Provides a simple way to retrieve accurate information about an Autonomous Syste
 
 ![ASN lookup in n8n](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/asn-v3.png)
 
-#### **Lookup Abuse Contact Information**
+#### **Get Abuse Contact Info**
 
 Includes the contact's name, organization, kind (group or individual), postal address, emails and phone numbers. This information helps identify the entity responsible for handling abuse reports.
 
@@ -279,7 +279,7 @@ It can be consumed with the following input variations:
 
 ![Time zone lookup in n8n](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/timezone-v3.png)
 
-#### **Time Conversion**
+#### **Get Time Conversion**
 
 Converts a time from one of the following options
 
@@ -298,13 +298,13 @@ Converts a time from one of the following options
 
 Provides timings for sunrise, sunset, moonrise, moonset, sun azimuth, moon azimuth, sun altitude, moon altitude, sun distance from Earth and moon distance from Earth.
 
-#### **Get Astronomy Details**
+#### **Get Astronomy Info**
 
 - **Outputs:** astronomy.sunrise, astronomy.sunset, astronomy.moon_phase and [many more.](https://ipgeolocation.io/documentation/astronomy-api.html#reference-to-astronomy-api-response)
 
 ![Astronomy lookup in n8n](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/astronomy.png)
 
-#### **Astronomy Time Series Lookup**
+#### **Get Astronomy Timeseries Information**
 
 - **Outputs:** Daily astronomy data for a defined date range.
 
@@ -314,14 +314,14 @@ Provides timings for sunrise, sunset, moonrise, moonset, sun azimuth, moon azimu
 
 Provides detailed client system information, allowing for the detection of bots, crawlers, and potential attackers.
 
-#### **Parse User Agent String**
+#### **Get User Agent Info**
 
 - **Input:** User agent string
 - **Outputs:** provides name, device and [operating system information](https://ipgeolocation.io/documentation/user-agent-api.html#reference-to-user-agent-api-response).
 
 ![User agent parsing in n8n](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/user-agent.png)
 
-#### **Parse Bulk User Agent Strings**
+#### **Get Bulk User Agents Info**
 
 - **Input:** Array of User agent strings
 - **Outputs:** Collection of parsed user agent objects
@@ -336,13 +336,13 @@ Some of the use cases are provided as follows.
 
 ### **E‑commerce Fraud & Network Vetting**
 
-**Modules:** IP Security Lookup, Lookup Abuse, Lookup ASN
+**Actions:** Get IP Security, Get Abuse Contact Info, Get ASN Info
 
 **Scenario:** Validate order IPs before processing.
 
 - Trigger: Shopify/WooCommerce detects a new order.
-- Step 1: Security Lookup: Check for proxy/VPN.
-- Step 2: ASN Lookup:  Find ISP & organization.
+- Step 1: Get IP Security: Check for proxy/VPN.
+- Step 2: Get ASN Info: Find ISP & organization.
 - Filter: Only proceed if *not* a proxy AND not a cloud provider.
 - If high-risk: Tag the order “Fraud Review”
 
@@ -350,13 +350,13 @@ Some of the use cases are provided as follows.
 
 ### **Personalized Content & Time‑Aware Scheduling**
 
-**Modules:** Get IP Geolocation, Get Timezone Info, Time Conversion
+**Actions:** Get IP Geolocation, Get Timezone Info, Get Time Conversion
 
 **Scenario:** Send newsletter at **10 AM local time**.
 
-- Step 1: Geolocation: Get currency + country.
-- Step 2: Timezone Info: Get exact time zone.
-- Step 3: Time Conversion: Convert 10:00 on the intended send date from the recipient's IANA time zone to the scheduler's time zone (UTC in this example).
+- Step 1: Get IP Geolocation: Get currency + country.
+- Step 2: Get Timezone Info: Get exact time zone.
+- Step 3: Get Time Conversion: Convert 10:00 on the intended send date from the recipient's IANA time zone to the scheduler's time zone (UTC in this example).
 - Step 4: Email tool: Schedule the message for that converted time.
 
 ---
@@ -377,11 +377,11 @@ Some of the use cases are provided as follows.
 
 ### **Astronomy‑Based IoT Scheduling**
 
-**Modules:** Astronomy Details, Astronomy Time Series
+**Actions:** Get Astronomy Info, Get Astronomy Timeseries Information
 
 **Scenario:** Automate IoT actions based on sunrise, sunset, and moon phase.
 
 - Daily schedule at midnight.
-- Astronomy Details: Get sunrise & moon phase.
-- Save results in Data Store/Airtable.
+- Get Astronomy Info: Get sunrise & moon phase.
+- Save results in a Data table or Airtable.
 - IoT app triggers actions after sunrise.
