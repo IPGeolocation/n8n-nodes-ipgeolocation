@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.1.0]
+
+### Fixed
+- Get Bulk IP Geolocation, Get Bulk IP Security and Get Bulk User Agents Info now accept a list from an earlier step, for example the output of an Aggregate node. Expressions in the list entries were previously sent as text.
+- Get Bulk IP Geolocation and Get Bulk IP Security also accept several IP addresses separated by commas in one entry.
+- The bulk actions stop with a clear message when there is nothing to look up, for example when a mapped field is empty, instead of sending an empty list that the API rejects as a bad request.
+- Get Astronomy Timeseries Information and Get Time Conversion show their own short description in the action list.
+
+### Changed
+- New IPGeolocation nodes use node version 2, where Include starts empty in Get IP Geolocation and Get Bulk IP Geolocation. This returns the standard response and uses the fewest credits. Nodes in saved workflows stay on version 1 and keep Include set to All.
+
 ## [2.0.1]
 
 - Check saved API keys with the IP Geolocation API.

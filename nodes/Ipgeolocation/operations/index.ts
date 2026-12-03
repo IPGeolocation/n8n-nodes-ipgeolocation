@@ -51,7 +51,7 @@ export const operations: INodeProperties[] = [
 				value: 'getAstronomyTimeseries',
 				description:
 					'Look up astronomy details for any location by providing a starting and ending date for the time series',
-				action: 'Get timezone info',
+				action: 'Get astronomy timeseries info',
 				routing: {
 					request: {
 						method: 'GET',
@@ -130,7 +130,7 @@ export const operations: INodeProperties[] = [
 				value: 'getTimeConversion',
 				description:
 					'Calculates precise time differences in hours and minutes between two locations using time zones, coordinates, or cities',
-				action: 'Get timezone info',
+				action: 'Get time conversion',
 				routing: {
 					request: {
 						method: 'GET',
