@@ -16,7 +16,8 @@ export class Ipgeolocation implements INodeType {
 		name: 'ipgeolocation',
 		icon: { light: 'file:ipgeolocation-light.svg', dark: 'file:ipgeolocation-dark.svg' },
 		group: ['transform'],
-		version: 1,
+		version: [1, 2],
+		defaultVersion: 2,
 		subtitle: '={{$parameter["operation"]}}',
 		description: 'Integrate ipgeolocation.io with n8n to automate IP lookup, geolocation, timezone data, and security checks for powerful workflow enrichment.',
 		defaults: {

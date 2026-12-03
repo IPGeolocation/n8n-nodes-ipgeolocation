@@ -1,4 +1,5 @@
 import { INodeProperties } from 'n8n-workflow';
+import { requireIps } from './requireNonEmptyList';
 
 export const getBulkIPSecurity: INodeProperties[] = [
 	{
@@ -16,7 +17,8 @@ export const getBulkIPSecurity: INodeProperties[] = [
 				operation: ['getBulkIPSecurity'],
 			},
 		},
-		description: 'Add one or more IP addresses for bulk lookup (maximum 50,000)',
+		description:
+			'IP addresses to look up (maximum 50,000). Add them one per entry, or map a list from an earlier step, such as the IP field of an Aggregate node.',
 		options: [
 			{
 				name: 'values',
@@ -29,17 +31,20 @@ export const getBulkIPSecurity: INodeProperties[] = [
 						required: true,
 						default: '',
 						placeholder: 'e.g., 8.8.8.8',
-						hint: 'Enter a valid IPv4 or IPv6 address',
-						description: 'A single IP address to include in the bulk lookup',
+						hint: 'An IPv4 or IPv6 address, a comma-separated list, or an expression that returns a list',
+						description: 'One IP address, several separated by commas, or a list mapped from an earlier step',
 					},
 				],
 			},
 		],
 		routing: {
+			send: {
+				preSend: [requireIps],
+			},
 			request: {
 				method: 'POST',
 				body: {
-					ips: '={{ $parameter["ipsBulkSecurity"].values.map(v => v.ipSec) }}',
+					ips: '={{ ($value.values || []).flatMap((entry) => entry.ipSec).filter((ip) => ip !== undefined && ip !== null).flatMap((ip) => String(ip).split(/[\\s,]+/)).filter((ip) => ip !== "") }}',
 				},
 			},
 		},

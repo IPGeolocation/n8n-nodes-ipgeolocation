@@ -40,6 +40,7 @@ export const getIPGeolocation: INodeProperties[] = [
 		displayOptions: {
 			show: {
 				operation: ['getIpInfo'],
+				'@version': [1],
 			},
 		},
 		description:
@@ -48,6 +49,39 @@ export const getIPGeolocation: INodeProperties[] = [
 			request: {
 				qs: {
 					include: '={{$parameter["ipGeolocationInclude"].join(",")}}',
+				},
+			},
+		},
+	},
+	// Version 1 keeps its original default so saved workflows behave the same.
+	// Version 2 starts with no extra data, which uses the fewest credits.
+	{
+		displayName: 'Include',
+		name: 'ipGeolocationInclude',
+		type: 'multiOptions',
+		options: [
+			{ name: 'Abuse', value: 'abuse' },
+			{ name: 'All', value: 'all' },
+			{ name: 'DMA Code', value: 'dma_code' },
+			{ name: 'Geo Accuracy', value: 'geo_accuracy' },
+			{ name: 'Security', value: 'security' },
+			{ name: 'User Agent', value: 'user_agent' },
+		],
+		default: [],
+		hint: 'Leave empty for the standard response. Extra data needs a paid plan, and Security (+2) and Abuse (+1) use extra credits per IP.',
+		displayOptions: {
+			show: {
+				operation: ['getIpInfo'],
+				'@version': [{ _cnd: { gte: 2 } }],
+			},
+		},
+		description:
+			'Extra data to add to the response. Select multiple options if needed. "All" includes Security and Abuse, so it uses the most credits.',
+		routing: {
+			request: {
+				qs: {
+					// Left out of the request when empty.
+					include: '={{ $value.length ? $value.join(",") : undefined }}',
 				},
 			},
 		},
