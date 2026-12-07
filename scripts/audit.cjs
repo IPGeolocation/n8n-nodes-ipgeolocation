@@ -35,25 +35,42 @@ function checkAudit(report, today = new Date()) {
 	);
 }
 
+// Both audits block. The full audit covers everything release CI installs, build tools included.
+// The shipped audit covers only what users install with the package (dist has no runtime
+// dependencies, and n8n-workflow comes from the user's own n8n). It is printed on its own, so a
+// finding in what ships is easy to tell apart from one in the build tools.
+const audits = [
+	{ label: 'Shipped package dependencies', args: ['audit', '--json', '--omit=dev', '--omit=peer'] },
+	{ label: 'Full audit, build tools included', args: ['audit', '--json'] },
+];
+
+function runAudit(args) {
+	const result = spawnSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', args, {
+		encoding: 'utf8',
+	});
+	if (result.error || ![0, 1].includes(result.status)) {
+		throw result.error || new Error(result.stderr || 'npm audit failed');
+	}
+	return JSON.parse(result.stdout);
+}
+
 if (require.main === module) {
-	try {
-		const result = spawnSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['audit', '--json'], {
-			encoding: 'utf8',
-		});
-		if (result.error || ![0, 1].includes(result.status)) {
-			throw result.error || new Error(result.stderr || 'npm audit failed');
+	for (const { label, args } of audits) {
+		try {
+			const report = runAudit(args);
+			const unexpected = new Set(checkAudit(report).map(([name]) => name));
+			console.log(`${label}:`);
+			for (const [name, finding] of Object.entries(report.vulnerabilities)) {
+				const note = unexpected.has(name) ? ' (requires attention)' : ' (upstream n8n/Zod advisory)';
+				console.log(`  ${name}: ${finding.severity}${note}`);
+			}
+			if (!Object.keys(report.vulnerabilities).length) console.log('  no advisories');
+			if (unexpected.size) process.exitCode = 1;
+		} catch (error) {
+			console.error(`${label}: ${error.message}`);
+			process.exitCode = 1;
 		}
-		const report = JSON.parse(result.stdout);
-		const unexpected = new Set(checkAudit(report).map(([name]) => name));
-		for (const [name, finding] of Object.entries(report.vulnerabilities)) {
-			const note = unexpected.has(name) ? ' (requires attention)' : ' (upstream n8n/Zod advisory)';
-			console.log(`${name}: ${finding.severity}${note}`);
-		}
-		if (unexpected.size) process.exitCode = 1;
-	} catch (error) {
-		console.error(error.message);
-		process.exitCode = 1;
 	}
 }
 
-module.exports = { checkAudit };
+module.exports = { checkAudit, audits };

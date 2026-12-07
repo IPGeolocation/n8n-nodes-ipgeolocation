@@ -55,13 +55,13 @@ export const getBulkIPSecurity: INodeProperties[] = [
 		type: 'string',
 		default: '',
 		placeholder: 'e.g., security.threat_score,security.is_vpn',
-		hint: 'Comma-separated list of fields to return in the response. Use dot notation for nested fields (e.g. security.is_tor, security.threat_score). Leave empty to return all fields.',
+		hint: 'Comma-separated fields to return, e.g. security.is_tor, security.threat_score. Leave empty to return all fields.',
 		displayOptions: {
 			show: {
 				operation: ['getBulkIPSecurity'],
 			},
 		},
-		description: 'Defines which fields should be included in the API response',
+		description: 'Fields to include in the API response, separated by commas. Use dot notation for nested fields.',
 		routing: {
 			request: {
 				qs: {
@@ -76,13 +76,13 @@ export const getBulkIPSecurity: INodeProperties[] = [
 		type: 'string',
 		default: '',
 		placeholder: 'e.g., security.threat_score,security.is_relay',
-		hint: 'Comma-separated list of fields to exclude from the response. Use dot notation for nested fields (e.g. security.threat_score,security.is_relay).',
+		hint: 'Comma-separated fields to leave out, e.g. security.threat_score,security.is_relay.',
 		displayOptions: {
 			show: {
 				operation: ['getBulkIPSecurity'],
 			},
 		},
-		description: 'Defines which fields should be excluded from the API response',
+		description: 'Fields to leave out of the API response, separated by commas. Use dot notation for nested fields.',
 		routing: {
 			request: {
 				qs: {

@@ -3,7 +3,7 @@
   "version": "2.1.0",
   "description": "Integrate ipgeolocation.io with n8n to automate IP lookup, geolocation, timezone data, and security checks for powerful workflow enrichment.",
   "license": "MIT",
-  "homepage": "",
+  "homepage": "https://github.com/IPGeolocation/n8n-nodes-ipgeolocation",
   "keywords": [
     "n8n-community-node-package",
     "n8n-nodes-ipgeolocation",
@@ -43,7 +43,7 @@
     ]
   },
   "devDependencies": {
-    "@n8n/node-cli": "0.20.0",
+    "@n8n/node-cli": "1.4.4",
     "eslint": "9.32.0",
     "prettier": "3.6.2",
     "release-it": "^19.2.4",
@@ -51,18 +51,5 @@
   },
   "peerDependencies": {
     "n8n-workflow": "*"
-  },
-  "overrides": {
-    "handlebars": "4.7.10",
-    "n8n-workflow": {
-      "form-data": "4.0.6",
-      "lodash": "4.18.1"
-    },
-    "release-it": {
-      "undici": "^6.29.1"
-    },
-    "basic-ftp": "^6.2.6",
-    "rimraf@6.0.1": "6.1.4",
-    "minimatch@>=7 <11.0.1": "11.0.10"
   }
 }
