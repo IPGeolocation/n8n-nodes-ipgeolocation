@@ -22,7 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Built with `@n8n/node-cli` 1.4.4, which supports publishing with npm provenance.
 - Updated `release-it` to 21.2.0, the version n8n's node templates use.
 - Removed the `overrides` field from `package.json`, which n8n community nodes may not use.
-- The security audit check also audits the dependencies the package ships on their own, next to the full audit.
+- The security audit check also reports the package's own runtime dependencies (currently none) next to the full audit.
 
 ## [2.0.1]
 

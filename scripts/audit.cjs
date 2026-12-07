@@ -35,14 +35,18 @@ function checkAudit(report, today = new Date()) {
 	);
 }
 
-// Both audits block. The full audit covers everything release CI installs, build tools included.
-// The shipped audit covers only what users install with the package (dist has no runtime
-// dependencies, and n8n-workflow comes from the user's own n8n). It is printed on its own, so a
-// finding in what ships is easy to tell apart from one in the build tools.
-const audits = [
-	{ label: 'Shipped package dependencies', args: ['audit', '--json', '--omit=dev', '--omit=peer'] },
-	{ label: 'Full audit, build tools included', args: ['audit', '--json'] },
-];
+// The full audit covers everything release CI installs, build tools included. It always runs.
+// Users install only the package's own runtime dependencies (n8n-workflow comes from their n8n),
+// so those get their own audit when there are any. Both audits block. npm 11 no longer marks
+// n8n-workflow as a peer in the lockfile, so that audit would also list it.
+function auditsFor(pkg) {
+	const full = { label: 'Full audit, build tools included', args: ['audit', '--json'] };
+	if (!Object.keys(pkg.dependencies ?? {}).length) return [full];
+	return [
+		{ label: 'Shipped package dependencies', args: ['audit', '--json', '--omit=dev', '--omit=peer'] },
+		full,
+	];
+}
 
 function runAudit(args) {
 	const result = spawnSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', args, {
@@ -55,7 +59,11 @@ function runAudit(args) {
 }
 
 if (require.main === module) {
-	for (const { label, args } of audits) {
+	const pkg = require('../package.json');
+	if (!Object.keys(pkg.dependencies ?? {}).length) {
+		console.log('Shipped package dependencies:\n  none: the package has no runtime dependencies');
+	}
+	for (const { label, args } of auditsFor(pkg)) {
 		try {
 			const report = runAudit(args);
 			const unexpected = new Set(checkAudit(report).map(([name]) => name));
@@ -73,4 +81,4 @@ if (require.main === module) {
 	}
 }
 
-module.exports = { checkAudit, audits };
+module.exports = { checkAudit, auditsFor };
