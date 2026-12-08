@@ -14,9 +14,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Get Bulk IP Geolocation and Get Bulk IP Security also accept several IP addresses separated by commas in one entry.
 - The bulk actions stop with a clear message when there is nothing to look up, for example when a mapped field is empty, instead of sending an empty list that the API rejects as a bad request.
 - Get Astronomy Timeseries Information and Get Time Conversion show their own short description in the action list.
+- Fixes from n8n's community node review: the node's codex identifier is now `n8n-nodes-ipgeolocation.ipgeolocation`, its category is Development, and the package links to its GitHub repository as its homepage.
+- Field hints are shorter, with the details moved to each field's tooltip.
 
 ### Changed
 - New IPGeolocation nodes use node version 2, where Include starts empty in Get IP Geolocation and Get Bulk IP Geolocation. This returns the standard response and uses the fewest credits. Nodes in saved workflows stay on version 1 and keep Include set to All.
+- Built with `@n8n/node-cli` 1.4.4, which supports publishing with npm provenance.
+- Updated `release-it` to 21.2.0, the version n8n's node templates use.
+- Removed the `overrides` field from `package.json`, which n8n community nodes may not use.
+- The security audit check also reports the package's own runtime dependencies (currently none) next to the full audit.
 
 ## [2.0.1]
 

@@ -94,7 +94,7 @@ export const getBulkIPGeolocation: INodeProperties[] = [
 			{ name: 'User Agent', value: 'user_agent' },
 		],
 		default: [],
-		hint: 'Leave empty for the standard response. Extra data needs a paid plan, and Security (+2) and Abuse (+1) use extra credits per IP.',
+		hint: 'Leave empty for the standard response. Security (+2) and Abuse (+1) use extra credits per IP.',
 		displayOptions: {
 			show: {
 				operation: ['getBulkIpGeolocation'],
@@ -102,7 +102,7 @@ export const getBulkIPGeolocation: INodeProperties[] = [
 			},
 		},
 		description:
-			'Extra data to add to the response. Select multiple options if needed. "All" includes Security and Abuse, so it uses the most credits.',
+			'Extra data to add to the response. Needs a paid plan. Select multiple options if needed. "All" includes Security and Abuse, so it uses the most credits.',
 		routing: {
 			request: {
 				qs: {
@@ -118,13 +118,13 @@ export const getBulkIPGeolocation: INodeProperties[] = [
 		type: 'string',
 		default: '',
 		placeholder: 'e.g., location,security.threat_score,asn.organization,abuse.emails',
-		hint: 'Comma-separated list of fields to return in the response. Use dot notation for nested fields (e.g. location.city, security.threat_score). Leave empty to return all fields.',
+		hint: 'Comma-separated fields to return, e.g. location.city, security.threat_score. Leave empty to return all fields.',
 		displayOptions: {
 			show: {
 				operation: ['getBulkIpGeolocation'],
 			},
 		},
-		description: 'Defines which fields should be included in the API response',
+		description: 'Fields to include in the API response, separated by commas. Use dot notation for nested fields.',
 		routing: {
 			request: {
 				qs: {
@@ -139,13 +139,13 @@ export const getBulkIPGeolocation: INodeProperties[] = [
 		type: 'string',
 		default: '',
 		placeholder: 'e.g., location,security.threat_score,asn.organization,abuse.emails',
-		hint: 'Comma-separated list of fields to exclude from the response. Use dot notation for nested fields (e.g. location.city, security.threat_score).',
+		hint: 'Comma-separated fields to leave out, e.g. location.city, security.threat_score.',
 		displayOptions: {
 			show: {
 				operation: ['getBulkIpGeolocation'],
 			},
 		},
-		description: 'Defines which fields should be excluded from the API response',
+		description: 'Fields to leave out of the API response, separated by commas. Use dot notation for nested fields.',
 		routing: {
 			request: {
 				qs: {

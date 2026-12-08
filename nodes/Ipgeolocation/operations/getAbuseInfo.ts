@@ -29,13 +29,13 @@ export const getAbuseInfo: INodeProperties[] = [
 		type: 'string',
 		default: '',
 		placeholder: 'e.g., abuse.emails,abuse.kind',
-		hint: 'Comma-separated list of fields to return in the response. Use dot notation for nested fields (e.g. abuse.emails). Leave empty to return all fields.',
+		hint: 'Comma-separated fields to return, e.g. abuse.emails. Leave empty to return all fields.',
 		displayOptions: {
 			show: {
 				operation: ['getAbuseInfo'],
 			},
 		},
-		description: 'Defines which fields should be included in the API response',
+		description: 'Fields to include in the API response, separated by commas. Use dot notation for nested fields.',
 		routing: {
 			request: {
 				qs: {
@@ -50,13 +50,13 @@ export const getAbuseInfo: INodeProperties[] = [
 		type: 'string',
 		default: '',
 		placeholder: 'e.g., abuse.emails,abuse.kind',
-		hint: 'Comma-separated list of fields to exclude from the response. Use dot notation for nested fields (e.g. abuse.emails).',
+		hint: 'Comma-separated fields to leave out, e.g. abuse.emails.',
 		displayOptions: {
 			show: {
 				operation: ['getAbuseInfo'],
 			},
 		},
-		description: 'Defines which fields should be excluded from the API response',
+		description: 'Fields to leave out of the API response, separated by commas. Use dot notation for nested fields.',
 		routing: {
 			request: {
 				qs: {

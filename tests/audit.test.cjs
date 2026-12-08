@@ -1,11 +1,20 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const { checkAudit } = require('../scripts/audit.cjs');
+const { checkAudit, auditsFor } = require('../scripts/audit.cjs');
 
 const advisory = 'https://github.com/advisories/GHSA-mrhx-c7xc-m3w5';
 const beforeReview = new Date('2026-11-03T00:00:00Z');
 const report = (vulnerabilities) => ({ metadata: { vulnerabilities: { total: Object.keys(vulnerabilities).length } }, vulnerabilities });
 const finding = (name, via, severity = 'high') => ({ severity, nodes: [`node_modules/${name}`], via });
+
+test('the full audit always runs; runtime dependencies get their own audit', () => {
+	const full = ['audit', '--json'];
+	assert.deepEqual(auditsFor({}).map(({ args }) => args), [full]);
+	assert.deepEqual(auditsFor({ dependencies: { example: '1.0.0' } }).map(({ args }) => args), [
+		['audit', '--json', '--omit=dev', '--omit=peer'],
+		full,
+	]);
+});
 
 test('a clean audit passes', () => {
 	assert.deepEqual(checkAudit(report({})), []);

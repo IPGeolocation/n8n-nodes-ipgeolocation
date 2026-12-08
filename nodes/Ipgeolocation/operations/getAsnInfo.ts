@@ -102,13 +102,13 @@ export const getAsnInfo: INodeProperties[] = [
 		type: 'string',
 		default: '',
 		placeholder: 'e.g., asn.organization,asn.country,asn.downstreams',
-		hint: 'Comma-separated list of fields to return in the response. Use dot notation for nested fields (e.g. asn.organization,asn.country,asn.downstreams). Leave empty to return all fields.',
+		hint: 'Comma-separated fields to return, e.g. asn.organization,asn.country,asn.downstreams. Leave empty to return all fields.',
 		displayOptions: {
 			show: {
 				operation: ['getAsnInfo'],
 			},
 		},
-		description: 'Defines which fields should be included in the API response',
+		description: 'Fields to include in the API response, separated by commas. Use dot notation for nested fields.',
 		routing: {
 			request: {
 				qs: {
@@ -123,13 +123,13 @@ export const getAsnInfo: INodeProperties[] = [
 		type: 'string',
 		default: '',
 		placeholder: 'e.g., asn.date_allocated,asn.allocation_status',
-		hint: 'Comma-separated list of fields to exclude from the response. Use dot notation for nested fields (e.g. asn.date_allocated,asn.allocation_status).',
+		hint: 'Comma-separated fields to leave out, e.g. asn.date_allocated,asn.allocation_status.',
 		displayOptions: {
 			show: {
 				operation: ['getAsnInfo'],
 			},
 		},
-		description: 'Defines which fields should be excluded from the API response',
+		description: 'Fields to leave out of the API response, separated by commas. Use dot notation for nested fields.',
 		routing: {
 			request: {
 				qs: {
