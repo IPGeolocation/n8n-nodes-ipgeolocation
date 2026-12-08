@@ -8,10 +8,11 @@ const report = (vulnerabilities) => ({ metadata: { vulnerabilities: { total: Obj
 const finding = (name, via, severity = 'high') => ({ severity, nodes: [`node_modules/${name}`], via });
 
 test('the full audit always runs; runtime dependencies get their own audit', () => {
-	const full = ['audit', '--json'];
-	assert.deepEqual(auditsFor({}).map(({ args }) => args), [full]);
-	assert.deepEqual(auditsFor({ dependencies: { example: '1.0.0' } }).map(({ args }) => args), [
-		['audit', '--json', '--omit=dev', '--omit=peer'],
+	const full = [['audit', '--json'], true];
+	const audits = (pkg) => auditsFor(pkg).map(({ args, upstream }) => [args, upstream]);
+	assert.deepEqual(audits({}), [full]);
+	assert.deepEqual(audits({ dependencies: { example: '1.0.0' } }), [
+		[['audit', '--json', '--omit=dev', '--omit=peer'], false],
 		full,
 	]);
 });
@@ -60,6 +61,47 @@ test('development advisories and the tools that use them fail the check', () => 
 		eslint: finding('eslint', ['minimatch'], 'moderate'),
 	});
 	assert.deepEqual(checkAudit(issues, beforeReview).map(([name]) => name), ['glob', 'minimatch', 'eslint']);
+});
+
+test('known n8n build-tool advisories are accepted in the full audit until the review date', () => {
+	const issues = report({
+		glob: finding('glob', [{ url: 'https://github.com/advisories/GHSA-3g3m-2fjr-6pw4' }], 'moderate'),
+		minimatch: finding('minimatch', [{ url: 'https://github.com/advisories/GHSA-g3hv-75wg-m249' }], 'moderate'),
+		eslint: finding('eslint', ['minimatch'], 'moderate'),
+	});
+	assert.deepEqual(checkAudit(issues, beforeReview, { upstream: true }), []);
+	assert.equal(checkAudit(issues, new Date('2027-02-02T00:00:00Z'), { upstream: true }).length, 3);
+});
+
+test('a new, raised or misplaced build-tool advisory still fails the full audit', () => {
+	const known = 'https://github.com/advisories/GHSA-3g3m-2fjr-6pw4';
+	const fails = (findings) => checkAudit(report(findings), beforeReview, { upstream: true }).length;
+	assert.equal(fails({ glob: finding('glob', [{ url: 'https://github.com/advisories/new' }], 'moderate') }), 1);
+	assert.equal(fails({ glob: finding('glob', [{ url: known }], 'high') }), 1);
+	assert.equal(fails({ glob: finding('glob', [{ url: known, severity: 'critical' }], 'moderate') }), 1);
+	assert.equal(fails({ other: finding('other', [{ url: known }], 'moderate') }), 1);
+});
+
+test('a tool is accepted only when every advisory it depends on is accepted', () => {
+	const issues = report({
+		glob: finding('glob', [{ url: 'https://github.com/advisories/GHSA-3g3m-2fjr-6pw4' }], 'moderate'),
+		minimatch: finding('minimatch', [{ url: 'https://github.com/advisories/new' }], 'moderate'),
+		rimraf: finding('rimraf', ['glob', 'minimatch'], 'moderate'),
+	});
+	assert.deepEqual(
+		checkAudit(issues, beforeReview, { upstream: true }).map(([name]) => name),
+		['minimatch', 'rimraf'],
+	);
+});
+
+test('n8n packages that only lead to the host Zod advisory are accepted', () => {
+	const runtime = '@n8n/expression-runtime';
+	const issues = report({
+		zod: finding('zod', [{ url: advisory }]),
+		[runtime]: { ...finding(runtime, ['zod']), nodes: [`node_modules/${runtime}`, `node_modules/n8n-workflow/node_modules/${runtime}`] },
+		'n8n-workflow': finding('n8n-workflow', [runtime, 'zod']),
+	});
+	assert.deepEqual(checkAudit(issues, beforeReview), []);
 });
 
 test('a workflow advisory needs the matching host Zod finding', () => {
