@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated `release-it` to 21.2.0, the version n8n's node templates use.
 - Removed the `overrides` field from `package.json`, which n8n community nodes may not use.
 - The security audit check also reports the package's own runtime dependencies (currently none) next to the full audit.
+- The full security audit accepts the known advisories in n8n's build tools (`@n8n/node-cli`: glob, minimatch, qs, stream-json and uuid) and the existing Zod advisory until 2027-02-01, because community nodes may not use `overrides`. None of these packages ship with the node. Any other advisory still fails the check.
 
 ## [2.0.1]
 
