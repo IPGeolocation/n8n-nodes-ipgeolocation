@@ -17,6 +17,9 @@ const upstreamAdvisories = {
 	'https://github.com/advisories/GHSA-hqr4-qq8f-hg3x': { name: 'stream-json', severity: 'moderate' },
 	'https://github.com/advisories/GHSA-mjw6-4jj6-33hc': { name: 'stream-json', severity: 'moderate' },
 	'https://github.com/advisories/GHSA-w5hq-g745-h8pq': { name: 'uuid', severity: 'moderate' },
+	'https://github.com/advisories/GHSA-4x64-245j-54h4': { name: 'css-what', severity: 'moderate' },
+	'https://github.com/advisories/GHSA-2xp8-p559-r942': { name: 'css-what', severity: 'moderate' },
+	'https://github.com/advisories/GHSA-9j36-46c5-8qff': { name: 'css-what', severity: 'moderate' },
 };
 
 function isHostZodFinding(finding) {

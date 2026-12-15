@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.1.1]
+
+### Fixed
+- The node's codex `nodeVersion` is now 2.0, matching the node's newest version, as n8n's community node review asked.
+
+### Changed
+- The full security audit also accepts three css-what advisories from n8n's lint plugin until 2027-02-01. `@n8n/node-cli` brings it in, no n8n CLI release fixes them yet, and css-what doesn't ship with the node.
+
 ## [2.1.0]
 
 ### Fixed

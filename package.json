@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-ipgeolocation",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Integrate ipgeolocation.io with n8n to automate IP lookup, geolocation, timezone data, and security checks for powerful workflow enrichment.",
   "license": "MIT",
   "homepage": "https://github.com/IPGeolocation/n8n-nodes-ipgeolocation",
