@@ -363,7 +363,7 @@ Some of the use cases are provided as follows.
 
 ### **Bulk Data Enrichment & Reporting**
 
-**Modules:** Bulk Geolocation, Bulk Security Lookup, Array Aggregator, Iterator
+**Actions:** Get Bulk IP Geolocation, Get Bulk IP Security, plus the n8n Aggregate and Split Out nodes
 
 **Scenario:** Enrich 5,000+ IPs with location + threat scoring.
 
