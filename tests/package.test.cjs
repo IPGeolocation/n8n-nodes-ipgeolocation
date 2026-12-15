@@ -10,6 +10,11 @@ test('the codex node identifier is <package name>.<node name>', () => {
 	assert.equal(codex.node, `${pkg.name}.${new Ipgeolocation().description.name}`);
 });
 
+test('the codex nodeVersion matches the newest node version', () => {
+	const newest = Math.max(...[new Ipgeolocation().description.version].flat());
+	assert.equal(codex.nodeVersion, newest.toFixed(1));
+});
+
 test('the package has no overrides or resolutions, which community nodes may not use', () => {
 	assert.equal(pkg.overrides, undefined);
 	assert.equal(pkg.resolutions, undefined);
