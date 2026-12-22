@@ -130,36 +130,36 @@ You can now use the **IPGeolocation** node inside n8n to:
 
 To use IPGeolocation.io with **n8n**, you need a valid **API key**. Follow these steps carefully:
 
-### Create or Log In to Your IPGeolocation.io Account
+### Create or log in to your IPGeolocation.io account
 
 - Go to [**IPGeolocation.io**](https://ipgeolocation.io/).
 - If you don’t have an account, click [**Sign Up**](https://app.ipgeolocation.io/signup) and complete the registration.
 - If you already have an account, click [**Sign in**](https://app.ipgeolocation.io/login) and enter your credentials.
 
-### Obtain Your API Key
+### Obtain your API Key
 
 - After logging in, go to your [**dashboard**](https://app.ipgeolocation.io/dashboard).
 - Copy your **API key**. You’ll need it to connect n8n with IPGeolocation.io.
 
-### Open n8n and Create a Workflow
+### Open n8n and create a workflow
 
 - Go to [n8n instance](https://n8n.io/) and log in or sign up.
 - Click + from your sidebar and create a new workflow from scratch.
 - You will see a canvas where you can add nodes.
 
-### Add an IPGeolocation Node
+### Add an IPGeolocation node
 - Make sure you have the **IPGeolocation** node installed.
 - Click the **+** button to add a node.
 - Search for **IPGeolocation** in the nodes search bar.
 
-### Set Up the Connection
+### Set up the connection
 
 - Paste the **API key** you copied earlier into the required field.
 - Click **Save** to authenticate the connection.
 
 ![API key connection setup in n8n](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/setup-connection.png)
 
-### Test the Connection
+### Test the connection
 
 - n8n will attempt to connect using your API key.
 - If successful, n8n shows a green check and "Connection tested successfully".
@@ -170,14 +170,14 @@ To use IPGeolocation.io with **n8n**, you need a valid **API key**. Follow these
 
 ![Connection error in n8n](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/error-connecting.png)
 
-### Use Your Connection
+### Use your connection
 
 - Once connected, this API key is available for **all IPGeolocation nodes** in your n8n workflows.
 - You can now use it to perform actions like **Get IP Geolocation**, **Get User Agent Info**, or **Get Bulk IP Geolocation**, depending on your API plan.
 
 ---
 
-## Actions Availability across Our Plans
+## Actions Availability across our Plans
 
 The availability of actions depends on the plan you are subscribed to. The following table provides a detailed overview of which actions are included in each plan, helping you quickly identify the plan that suits your needs.
 
