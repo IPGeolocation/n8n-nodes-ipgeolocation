@@ -128,56 +128,56 @@ You can now use the **IPGeolocation** node inside n8n to:
 
 ## API Key & Connection Setup
 
-To use IPGeolocation.io with **n8n**, you need a valid **API Key**. Follow these steps carefully:
+To use IPGeolocation.io with **n8n**, you need a valid **API key**. Follow these steps carefully:
 
-### Create or log in to your IPGeolocation.io account
+### Create or Log In to Your IPGeolocation.io Account
 
 - Go to [**IPGeolocation.io**](https://ipgeolocation.io/).
 - If you don’t have an account, click [**Sign Up**](https://app.ipgeolocation.io/signup) and complete the registration.
 - If you already have an account, click [**Sign in**](https://app.ipgeolocation.io/login) and enter your credentials.
 
-### Obtain your API Key
+### Obtain Your API Key
 
 - After logging in, go to your [**dashboard**](https://app.ipgeolocation.io/dashboard).
-- Copy your **API Key**. You’ll need it to connect n8n with IPGeolocation.io.
+- Copy your **API key**. You’ll need it to connect n8n with IPGeolocation.io.
 
-### Open n8n and create a workflow
+### Open n8n and Create a Workflow
 
 - Go to [n8n instance](https://n8n.io/) and log in or sign up.
 - Click + from your sidebar and create a new workflow from scratch.
 - You will see a canvas where you can add nodes.
 
-### Add an IPGeolocation node
+### Add an IPGeolocation Node
 - Make sure you have the **IPGeolocation** node installed.
 - Click the **+** button to add a node.
 - Search for **IPGeolocation** in the nodes search bar.
 
-### Set up the connection
+### Set Up the Connection
 
-- Paste the **API Key** you copied earlier into the required field.
+- Paste the **API key** you copied earlier into the required field.
 - Click **Save** to authenticate the connection.
 
 ![API key connection setup in n8n](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/setup-connection.png)
 
-### Test the connection
+### Test the Connection
 
-- n8n will attempt to connect using your API Key.
+- n8n will attempt to connect using your API key.
 - If successful, n8n shows a green check and "Connection tested successfully".
 
 ![Successful connection test in n8n](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/successful-connection.png)
 
-- If there’s an error, double-check your API Key and make sure it’s active and valid for the plan you’re using.
+- If there’s an error, double-check your API key and make sure it’s active and valid for the plan you’re using.
 
 ![Connection error in n8n](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/error-connecting.png)
 
-### Use your connection
+### Use Your Connection
 
-- Once connected, this API Key is available for **all IPGeolocation nodes** in your n8n workflows.
+- Once connected, this API key is available for **all IPGeolocation nodes** in your n8n workflows.
 - You can now use it to perform actions like **Get IP Geolocation**, **Get User Agent Info**, or **Get Bulk IP Geolocation**, depending on your API plan.
 
 ---
 
-## Actions Availability across our Plans
+## Actions Availability across Our Plans
 
 The availability of actions depends on the plan you are subscribed to. The following table provides a detailed overview of which actions are included in each plan, helping you quickly identify the plan that suits your needs.
 
