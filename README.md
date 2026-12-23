@@ -128,7 +128,7 @@ You can now use the **IPGeolocation** node inside n8n to:
 
 ## API Key & Connection Setup
 
-To use IPGeolocation.io with **n8n**, you need a valid **API Key**. Follow these steps carefully:
+To use IPGeolocation.io with **n8n**, you need a valid **API key**. Follow these steps carefully:
 
 ### Create or log in to your IPGeolocation.io account
 
@@ -161,8 +161,8 @@ To use IPGeolocation.io with **n8n**, you need a valid **API Key**. Follow these
 
 ### Test the connection
 
-- n8n will attempt to connect using your API Key.
-- If successful, n8n shows a green check and "Connection tested successfully".
+- n8n will attempt to connect using your API key.
+- If successful, n8n shows a green check and “Connection tested successfully.”
 
 ![Successful connection test in n8n](https://static.ipgeolocation.io/web-assets/images/integrations/n8n/successful-connection.png)
 
@@ -172,7 +172,7 @@ To use IPGeolocation.io with **n8n**, you need a valid **API Key**. Follow these
 
 ### Use your connection
 
-- Once connected, this API Key is available for **all IPGeolocation nodes** in your n8n workflows.
+- Once connected, this API key is available for **all IPGeolocation nodes** in your n8n workflows.
 - You can now use it to perform actions like **Get IP Geolocation**, **Get User Agent Info**, or **Get Bulk IP Geolocation**, depending on your API plan.
 
 ---
