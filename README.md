@@ -211,7 +211,7 @@ Below is a structured reference of all actions in this integration.
 Retrieves full geolocation data of a single IPv4/IPv6 address.
 
 - **Input:** IP Address
-- **Outputs:** country_name, city, latitude, longitude and [many more](https://ipgeolocation.io/documentation/ip-location-api.html#location-json-object-reference)
+- **Outputs:** location.country_name, location.city, location.latitude, location.longitude and [many more](https://ipgeolocation.io/documentation/ip-location-api.html#location-json-object-reference)
 
 #### **Get Bulk IP Geolocation**
 
